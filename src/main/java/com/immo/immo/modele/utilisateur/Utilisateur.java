@@ -39,6 +39,9 @@ public class Utilisateur {
     @Column(name = "mot_de_passe_hash", nullable = false)
     private String motDePasseHash;
 
+    @Transient
+    private String motDePasse;
+
     @Column(name = "email_verifie", nullable = false)
     @Builder.Default
     private Boolean emailVerifie = Boolean.FALSE;

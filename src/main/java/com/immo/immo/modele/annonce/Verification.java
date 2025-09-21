@@ -1,5 +1,6 @@
 package com.immo.immo.modele.annonce;
 
+import com.immo.immo.modele.enums.StatutReservation;
 import com.immo.immo.modele.utilisateur.Utilisateur;
 import jakarta.persistence.*;
 import lombok.*;
@@ -28,9 +29,10 @@ public class Verification {
     @Column(name = "type_verification", nullable = false)
     private String typeVerification;
 
-    @Column(nullable = false, length = 32)
-    @Builder.Default
-    private String statut = "EN_ATTENTE";
+    @Enumerated(EnumType.STRING)
+    @Column(name = "statut", length = 32, nullable = false)
+    private StatutReservation statut;
+
 
     @Column(columnDefinition = "jsonb")
     @JdbcTypeCode(SqlTypes.JSON)

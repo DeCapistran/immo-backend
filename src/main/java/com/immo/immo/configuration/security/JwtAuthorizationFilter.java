@@ -17,15 +17,15 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
+import java.util.*;
 
 @Component
 public class JwtAuthorizationFilter extends OncePerRequestFilter {
+
     @Override
-    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
-            throws ServletException, IOException {
+    protected void doFilterInternal(HttpServletRequest request,
+                                    HttpServletResponse response,
+                                    FilterChain filterChain) throws ServletException, IOException {
 
         String jwt = request.getHeader("Authorization");
 
@@ -34,22 +34,33 @@ public class JwtAuthorizationFilter extends OncePerRequestFilter {
             return;
         }
 
-        JWTVerifier verifier = JWT.require(Algorithm.HMAC256(SecParams.SECRET)).build();
-        //enlever le préfixe Bearer du  jwt
-        jwt = jwt.substring(7); // 7 caractères dans "Bearer "
+        try {
+            // Retirer le préfixe "Bearer "
+            jwt = jwt.substring(7);
 
-        DecodedJWT decodedJWT = verifier.verify(jwt);
-        String username = decodedJWT.getSubject();
-        List<String> roles = decodedJWT.getClaims().get("roles").asList(String.class);
+            JWTVerifier verifier = JWT.require(Algorithm.HMAC256(SecParams.SECRET)).build();
+            DecodedJWT decodedJWT = verifier.verify(jwt);
 
-        Collection<GrantedAuthority> authorities = new ArrayList<>();
-        for (String r : roles)
-            authorities.add(new SimpleGrantedAuthority(r));
+            String username = decodedJWT.getSubject();
+            List<String> roles = decodedJWT.getClaim("roles").asList(String.class);
 
-        UsernamePasswordAuthenticationToken user =
-                new UsernamePasswordAuthenticationToken(username, null, authorities);
+            Collection<GrantedAuthority> authorities = new ArrayList<>();
+            for (String role : roles) {
+                authorities.add(new SimpleGrantedAuthority(role));
+            }
 
-        SecurityContextHolder.getContext().setAuthentication(user);
+            UsernamePasswordAuthenticationToken authentication =
+                    new UsernamePasswordAuthenticationToken(username, null, authorities);
+
+            SecurityContextHolder.getContext().setAuthentication(authentication);
+
+        } catch (Exception e) {
+            // Si le token est invalide → vider le contexte
+            SecurityContextHolder.clearContext();
+            response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Invalid or expired JWT");
+            return;
+        }
+
         filterChain.doFilter(request, response);
     }
 }
