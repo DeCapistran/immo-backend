@@ -7,7 +7,7 @@ import java.util.UUID;
 
 public interface IImageBienService {
     ImageBienDTO ajouter(ImageBienDTO dto);
-    void supprimer(UUID imageId);
+    void delete(UUID imageId);
     List<ImageBienDTO> imagesDuBien(UUID bienId);
     void definirPrincipale(UUID bienId, UUID imageId);
 }

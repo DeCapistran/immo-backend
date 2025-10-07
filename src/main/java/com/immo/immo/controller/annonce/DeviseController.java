@@ -11,9 +11,9 @@ import java.util.List;
 public class DeviseController {
     private final IDeviseService service;
 
-    @PostMapping public DeviseDTO creer(@RequestBody DeviseDTO dto) { return service.creer(dto); }
+    @PostMapping public DeviseDTO create(@RequestBody DeviseDTO dto) { return service.create(dto); }
     @GetMapping("/{code}") public DeviseDTO get(@PathVariable String code) { return service.get(code); }
-    @GetMapping public List<DeviseDTO> list() { return service.lister(); }
-    @DeleteMapping("/{code}") public void del(@PathVariable String code) { service.supprimer(code); }
+    @GetMapping public List<DeviseDTO> list() { return service.find(); }
+    @DeleteMapping("/{code}") public void del(@PathVariable String code) { service.delete(code); }
 }
 

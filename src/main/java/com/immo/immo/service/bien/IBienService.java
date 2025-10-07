@@ -8,11 +8,11 @@ import java.util.List;
 import java.util.UUID;
 
 public interface IBienService {
-    BienDTO creer(BienDTO dto);
-    BienDTO mettreAJour(UUID id, BienDTO dto);
+    BienDTO create(BienDTO dto);
+    BienDTO update(UUID id, BienDTO dto);
     BienDTO get(UUID id);
-    Page<BienDTO> lister(Pageable pageable);
-    List<BienDTO> listerParAgent(UUID agentId);
-    List<BienDTO> listerParLocalisation(UUID localisationId);
-    void supprimer(UUID id);
+    Page<BienDTO> find(Pageable pageable);
+    List<BienDTO> findParAgent(UUID agentId);
+    List<BienDTO> findParLocalisation(UUID localisationId);
+    void delete(UUID id);
 }

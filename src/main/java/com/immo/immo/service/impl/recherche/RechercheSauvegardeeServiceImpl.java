@@ -25,7 +25,7 @@ public class RechercheSauvegardeeServiceImpl implements IRechercheSauvegardeeSer
     private final RechercheSauvegardeeMapper mapper;
 
     @Override
-    public RechercheSauvegardeeDTO creer(RechercheSauvegardeeDTO dto) {
+    public RechercheSauvegardeeDTO create(RechercheSauvegardeeDTO dto) {
         RechercheSauvegardee e = mapper.toEntity(dto);
         e.setUtilisateur(userRepo.findById(dto.getUtilisateurId()).orElseThrow(NoSuchElementException::new));
         if (e.getCreeLe() == null) e.setCreeLe(OffsetDateTime.now());
@@ -33,7 +33,7 @@ public class RechercheSauvegardeeServiceImpl implements IRechercheSauvegardeeSer
     }
 
     @Override
-    public RechercheSauvegardeeDTO mettreAJour(UUID id, RechercheSauvegardeeDTO dto) {
+    public RechercheSauvegardeeDTO update(UUID id, RechercheSauvegardeeDTO dto) {
         RechercheSauvegardee e = repo.findById(id).orElseThrow(NoSuchElementException::new);
         RechercheSauvegardee u = mapper.toEntity(dto);
         u.setId(e.getId());
@@ -42,7 +42,7 @@ public class RechercheSauvegardeeServiceImpl implements IRechercheSauvegardeeSer
     }
 
     @Override
-    public void supprimer(UUID id) {
+    public void delete(UUID id) {
         repo.deleteById(id);
     }
 

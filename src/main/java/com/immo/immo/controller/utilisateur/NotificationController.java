@@ -16,7 +16,7 @@ public class NotificationController {
     private final INotificationService service;
 
     @PostMapping
-    public NotificationDTO creer(@RequestBody NotificationDTO dto) { return service.creer(dto); }
+    public NotificationDTO create(@RequestBody NotificationDTO dto) { return service.create(dto); }
 
     @GetMapping("/utilisateur/{utilisateurId}")
     public List<NotificationDTO> list(@PathVariable UUID utilisateurId) { return service.listePourUtilisateur(utilisateurId); }

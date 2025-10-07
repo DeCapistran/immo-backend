@@ -6,9 +6,9 @@ import java.util.List;
 import java.util.UUID;
 
 public interface ILocalisationService {
-    LocalisationDTO creer(LocalisationDTO dto);
-    LocalisationDTO mettreAJour(UUID id, LocalisationDTO dto);
+    LocalisationDTO create(LocalisationDTO dto);
+    LocalisationDTO update(UUID id, LocalisationDTO dto);
     LocalisationDTO get(UUID id);
     List<LocalisationDTO> trouverParVille(String ville);
-    void supprimer(UUID id);
+    void delete(UUID id);
 }

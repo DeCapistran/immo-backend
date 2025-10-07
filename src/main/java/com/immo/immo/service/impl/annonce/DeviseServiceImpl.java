@@ -21,7 +21,7 @@ public class DeviseServiceImpl implements IDeviseService {
     private final DeviseMapper mapper;
 
     @Override
-    public DeviseDTO creer(DeviseDTO dto) {
+    public DeviseDTO create(DeviseDTO dto) {
         Devise e = mapper.toEntity(dto);
         return mapper.toDto(repo.save(e));
     }
@@ -34,12 +34,12 @@ public class DeviseServiceImpl implements IDeviseService {
 
     @Transactional(readOnly = true)
     @Override
-    public List<DeviseDTO> lister() {
+    public List<DeviseDTO> find() {
         return repo.findAll().stream().map(mapper::toDto).toList();
     }
 
     @Override
-    public void supprimer(String code) {
+    public void delete(String code) {
         repo.deleteById(code);
     }
 }

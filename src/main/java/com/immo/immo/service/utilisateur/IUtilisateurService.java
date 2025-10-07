@@ -7,10 +7,10 @@ import org.springframework.data.domain.Pageable;
 import java.util.UUID;
 
 public interface IUtilisateurService {
-    UtilisateurDTO creer(UtilisateurDTO dto);
-    UtilisateurDTO mettreAJour(UUID id, UtilisateurDTO dto);
+    UtilisateurDTO create(UtilisateurDTO dto);
+    UtilisateurDTO update(UUID id, UtilisateurDTO dto);
     UtilisateurDTO get(UUID id);
-    Page<UtilisateurDTO> lister(Pageable pageable);
-    UtilisateurDTO trouverParEmail(String email);
-    void supprimer(UUID id);
+    Page<UtilisateurDTO> find(Pageable pageable);
+    UtilisateurDTO findByEmail(String email);
+    void delete(UUID id);
 }

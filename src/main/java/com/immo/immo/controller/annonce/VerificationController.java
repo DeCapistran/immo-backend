@@ -13,12 +13,12 @@ import java.util.UUID;
 public class VerificationController {
     private final IVerificationService service;
 
-    @PostMapping public VerificationDTO creer(@RequestBody VerificationDTO dto) { return service.creer(dto); }
+    @PostMapping public VerificationDTO create(@RequestBody VerificationDTO dto) { return service.create(dto); }
     @GetMapping("/{id}") public VerificationDTO get(@PathVariable UUID id) { return service.get(id); }
-    @DeleteMapping("/{id}") public void del(@PathVariable UUID id) { service.supprimer(id); }
+    @DeleteMapping("/{id}") public void del(@PathVariable UUID id) { service.delete(id); }
     @GetMapping("/utilisateur/{utilisateurId}") public List<VerificationDTO> byUser(@PathVariable UUID utilisateurId) { return service.pourUtilisateur(utilisateurId); }
     @GetMapping public List<VerificationDTO> parStatut(@RequestParam String statut) { return service.parStatut(statut); }
     @PostMapping("/{id}/statut") public VerificationDTO changerStatut(@PathVariable UUID id, @RequestParam String statut) { return service.changerStatut(id, statut); }
-    @PutMapping("/{id}/meta") public VerificationDTO majMeta(@PathVariable UUID id, @RequestBody Map<String, Object> meta) { return service.mettreAJourMeta(id, meta); }
+    @PutMapping("/{id}/meta") public VerificationDTO majMeta(@PathVariable UUID id, @RequestBody Map<String, Object> meta) { return service.updateMeta(id, meta); }
 }
 

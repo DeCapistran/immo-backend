@@ -23,13 +23,13 @@ public class AgenceServiceImpl implements IAgenceService {
     private final AgenceMapper mapper;
 
     @Override
-    public AgenceDTO creer(AgenceDTO dto) {
+    public AgenceDTO create(AgenceDTO dto) {
         Agence e = mapper.toEntity(dto);
         return mapper.toDto(repo.save(e));
     }
 
     @Override
-    public AgenceDTO mettreAJour(UUID id, AgenceDTO dto) {
+    public AgenceDTO update(UUID id, AgenceDTO dto) {
         Agence e = repo.findById(id).orElseThrow(NoSuchElementException::new);
         Agence updated = mapper.toEntity(dto);
         updated.setId(e.getId());
@@ -44,12 +44,12 @@ public class AgenceServiceImpl implements IAgenceService {
 
     @Transactional(readOnly = true)
     @Override
-    public Page<AgenceDTO> lister(Pageable pageable) {
+    public Page<AgenceDTO> find(Pageable pageable) {
         return repo.findAll(pageable).map(mapper::toDto);
     }
 
     @Override
-    public void supprimer(UUID id) {
+    public void delete(UUID id) {
         repo.deleteById(id);
     }
 }

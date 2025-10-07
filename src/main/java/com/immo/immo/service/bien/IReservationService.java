@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.UUID;
 
 public interface IReservationService {
-    ReservationDTO creer(ReservationDTO dto); // doit vérifier chevauchement
+    ReservationDTO create(ReservationDTO dto); // doit vérifier chevauchement
     ReservationDTO annuler(UUID reservationId);
     List<ReservationDTO> pourAnnonce(UUID annonceId);
     List<ReservationDTO> pourVoyageur(UUID utilisateurId);

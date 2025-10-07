@@ -20,26 +20,26 @@ public class UtilisateurController {
     private final IUtilisateurService service;
 
     @PostMapping
-    public ResponseEntity<UtilisateurDTO> creer(@RequestBody UtilisateurDTO dto) {
-        var created = service.creer(dto);
+    public ResponseEntity<UtilisateurDTO> create(@RequestBody UtilisateurDTO dto) {
+        var created = service.create(dto);
         return ResponseEntity.created(URI.create("/api/utilisateurs/" + created.getId())).body(created);
     }
 
     @PutMapping("/{id}")
     public UtilisateurDTO maj(@PathVariable UUID id, @RequestBody UtilisateurDTO dto) {
-        return service.mettreAJour(id, dto);
+        return service.update(id, dto);
     }
 
     @GetMapping("/{id}")
     public UtilisateurDTO get(@PathVariable UUID id) { return service.get(id); }
 
     @GetMapping
-    public Page<UtilisateurDTO> list(Pageable pageable) { return service.lister(pageable); }
+    public Page<UtilisateurDTO> list(Pageable pageable) { return service.find(pageable); }
 
     @GetMapping("/by-email")
-    public UtilisateurDTO byEmail(@RequestParam String email) { return service.trouverParEmail(email); }
+    public UtilisateurDTO byEmail(@RequestParam String email) { return service.findByEmail(email); }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> del(@PathVariable UUID id) { service.supprimer(id); return ResponseEntity.noContent().build(); }
+    public ResponseEntity<Void> del(@PathVariable UUID id) { service.delete(id); return ResponseEntity.noContent().build(); }
 }
 

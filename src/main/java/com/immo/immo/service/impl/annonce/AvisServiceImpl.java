@@ -25,7 +25,7 @@ public class AvisServiceImpl implements IAvisService {
     private final AvisMapper mapper;
 
     @Override
-    public AvisDTO creer(AvisDTO dto) {
+    public AvisDTO create(AvisDTO dto) {
         Avis e = mapper.toEntity(dto);
         if (dto.getAuteurId() != null) {
             Utilisateur auteur = userRepo.findById(dto.getAuteurId()).orElseThrow(NoSuchElementException::new);

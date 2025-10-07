@@ -26,7 +26,7 @@ public class NotificationServiceImpl implements INotificationService {
     private final NotificationMapper mapper;
 
     @Override
-    public NotificationDTO creer(NotificationDTO dto) {
+    public NotificationDTO create(NotificationDTO dto) {
         Notification e = mapper.toEntity(dto);
         Utilisateur u = userRepo.findById(dto.getUtilisateurId()).orElseThrow(NoSuchElementException::new);
         e.setUtilisateur(u);

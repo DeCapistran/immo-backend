@@ -9,5 +9,5 @@ import java.util.UUID;
 public interface ICalendrierTarifService {
     CalendrierTarifDTO definirJour(CalendrierTarifDTO dto);
     List<CalendrierTarifDTO> plage(UUID annonceId, LocalDate du, LocalDate au);
-    void supprimer(UUID calendrierTarifId);
+    void delete(UUID calendrierTarifId);
 }

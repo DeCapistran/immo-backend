@@ -1,4 +1,3 @@
-// com/immo/immo/mapper/recherche/RechercheSauvegardeeMapper.java
 package com.immo.immo.mapper.recherche;
 
 import com.immo.immo.dto.recherche.RechercheSauvegardeeDTO;

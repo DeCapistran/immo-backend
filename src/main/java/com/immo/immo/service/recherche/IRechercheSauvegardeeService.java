@@ -6,9 +6,9 @@ import java.util.List;
 import java.util.UUID;
 
 public interface IRechercheSauvegardeeService {
-    RechercheSauvegardeeDTO creer(RechercheSauvegardeeDTO dto);
-    RechercheSauvegardeeDTO mettreAJour(UUID id, RechercheSauvegardeeDTO dto);
-    void supprimer(UUID id);
+    RechercheSauvegardeeDTO create(RechercheSauvegardeeDTO dto);
+    RechercheSauvegardeeDTO update(UUID id, RechercheSauvegardeeDTO dto);
+    void delete(UUID id);
     List<RechercheSauvegardeeDTO> pourUtilisateur(UUID utilisateurId);
     void activerNotification(UUID id, boolean active);
 }

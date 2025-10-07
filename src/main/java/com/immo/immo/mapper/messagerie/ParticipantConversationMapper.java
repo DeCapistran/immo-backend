@@ -1,4 +1,3 @@
-// com/immo/immo/mapper/messagerie/ParticipantConversationMapper.java
 package com.immo.immo.mapper.messagerie;
 
 import com.immo.immo.dto.messagerie.ParticipantConversationDTO;

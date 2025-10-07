@@ -32,9 +32,30 @@ public class WebSecurityConfiguration {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .exceptionHandling(ex -> ex.authenticationEntryPoint(webAuthenticationEntryPoint))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/**").permitAll()   // login ouvert
-                        .requestMatchers("/swagger-ui/**", "/v3/api-docs/**").permitAll() // doc ouverte
-                        .requestMatchers("/all").hasAuthority("AGENT_IMMOBILIER") // exemple protégé
+                        .requestMatchers("/api/auth/login").permitAll()
+                        .requestMatchers("/api/auth/me").authenticated()
+                        .requestMatchers("/api/annonces/**").permitAll()
+                        .requestMatchers("/api/avis/**").permitAll()
+                        .requestMatchers("/api/calendrier-tarifs/**").permitAll()
+                        .requestMatchers("/api/devises/**").permitAll()
+                        .requestMatchers("/api/signalements/**").permitAll()
+                        .requestMatchers("/api/verifications/**").permitAll()
+                        .requestMatchers("/api/agences/**").permitAll()
+                        .requestMatchers("/api/biens/**").permitAll()
+                        .requestMatchers("/api/demandes/**").permitAll()
+                        .requestMatchers("/api/images-bien/**").permitAll()
+                        .requestMatchers("/api/localisations/**").permitAll()
+                        .requestMatchers("/api/reservations/**").permitAll()
+                        .requestMatchers("/api/visites/**").permitAll()
+                        .requestMatchers("/api/conversations/**").permitAll()
+                        .requestMatchers("/api/messages/**").permitAll()
+                        .requestMatchers("/api/participants-conversation/**").permitAll()
+                        .requestMatchers("/api/recherches/**").permitAll()
+                        .requestMatchers("/api/favoris/**").permitAll()
+                        .requestMatchers("/api/notifications/**").permitAll()
+                        .requestMatchers("/api/utilisateurs/**").permitAll()
+                        .requestMatchers("/swagger-ui/**", "/v3/api-docs/**").permitAll()
+                        .requestMatchers("/all").hasAuthority("AGENT_IMMOBILIER")
                         .anyRequest().authenticated()
                 )
                 // Ajout des filtres JWT

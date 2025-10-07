@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.UUID;
 
 public interface IAvisService {
-    AvisDTO creer(AvisDTO dto);
+    AvisDTO create(AvisDTO dto);
     List<AvisDTO> pourAgent(UUID agentId);
     List<AvisDTO> pourAgence(UUID agenceId);
     Double moyennePourAgent(UUID agentId);   // null si pas d’avis

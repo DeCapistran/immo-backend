@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.UUID;
 
 public interface IDemandeService {
-    DemandeDTO creer(DemandeDTO dto);
+    DemandeDTO create(DemandeDTO dto);
     DemandeDTO changerStatut(UUID demandeId, String statut);
     List<DemandeDTO> pourAnnonce(UUID annonceId);
     List<DemandeDTO> pourExpediteur(UUID utilisateurId);

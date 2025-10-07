@@ -28,7 +28,7 @@ public class AnnonceServiceImpl implements IAnnonceService {
     private final AnnonceMapper mapper;
 
     @Override
-    public AnnonceDTO creer(AnnonceDTO dto) {
+    public AnnonceDTO create(AnnonceDTO dto) {
         Annonce e = mapper.toEntity(dto);
         Bien b = bienRepo.findById(dto.getBienId()).orElseThrow(NoSuchElementException::new);
         e.setBien(b);
@@ -36,7 +36,7 @@ public class AnnonceServiceImpl implements IAnnonceService {
     }
 
     @Override
-    public AnnonceDTO mettreAJour(UUID id, AnnonceDTO dto) {
+    public AnnonceDTO update(UUID id, AnnonceDTO dto) {
         Annonce e = repo.findById(id).orElseThrow(NoSuchElementException::new);
         Annonce updated = mapper.toEntity(dto);
         updated.setId(e.getId());
@@ -55,7 +55,7 @@ public class AnnonceServiceImpl implements IAnnonceService {
     }
 
     @Override
-    public void supprimer(UUID id) {
+    public void delete(UUID id) {
         repo.deleteById(id);
     }
 

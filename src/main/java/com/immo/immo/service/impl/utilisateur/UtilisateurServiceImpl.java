@@ -23,13 +23,13 @@ public class UtilisateurServiceImpl implements IUtilisateurService {
     private final UtilisateurMapper mapper;
 
     @Override
-    public UtilisateurDTO creer(UtilisateurDTO dto) {
+    public UtilisateurDTO create(UtilisateurDTO dto) {
         Utilisateur e = mapper.toEntity(dto);
         return mapper.toDto(repo.save(e));
     }
 
     @Override
-    public UtilisateurDTO mettreAJour(UUID id, UtilisateurDTO dto) {
+    public UtilisateurDTO update(UUID id, UtilisateurDTO dto) {
         Utilisateur e = repo.findById(id).orElseThrow(NoSuchElementException::new);
         // MapStruct update: on remappe DTO -> entity puis on remet l’id
         Utilisateur updated = mapper.toEntity(dto);
@@ -45,18 +45,18 @@ public class UtilisateurServiceImpl implements IUtilisateurService {
 
     @Transactional(readOnly = true)
     @Override
-    public Page<UtilisateurDTO> lister(Pageable pageable) {
+    public Page<UtilisateurDTO> find(Pageable pageable) {
         return repo.findAll(pageable).map(mapper::toDto);
     }
 
     @Transactional(readOnly = true)
     @Override
-    public UtilisateurDTO trouverParEmail(String email) {
+    public UtilisateurDTO findByEmail(String email) {
         return repo.findByEmail(email).map(mapper::toDto).orElse(null);
     }
 
     @Override
-    public void supprimer(UUID id) {
+    public void delete(UUID id) {
         repo.deleteById(id);
     }
 }

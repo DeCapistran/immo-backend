@@ -40,7 +40,7 @@ public class CalendrierTarifServiceImpl implements ICalendrierTarifService {
     }
 
     @Override
-    public void supprimer(UUID calendrierTarifId) {
+    public void delete(UUID calendrierTarifId) {
         repo.deleteById(calendrierTarifId);
     }
 }

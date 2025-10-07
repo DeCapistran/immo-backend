@@ -14,12 +14,12 @@ import java.util.UUID;
 public class BienController {
     private final IBienService service;
 
-    @PostMapping public BienDTO creer(@RequestBody BienDTO dto) { return service.creer(dto); }
-    @PutMapping("/{id}") public BienDTO maj(@PathVariable UUID id, @RequestBody BienDTO dto) { return service.mettreAJour(id, dto); }
+    @PostMapping public BienDTO create(@RequestBody BienDTO dto) { return service.create(dto); }
+    @PutMapping("/{id}") public BienDTO maj(@PathVariable UUID id, @RequestBody BienDTO dto) { return service.update(id, dto); }
     @GetMapping("/{id}") public BienDTO get(@PathVariable UUID id) { return service.get(id); }
-    @GetMapping public Page<BienDTO> list(Pageable p) { return service.lister(p); }
-    @GetMapping("/agent/{agentId}") public List<BienDTO> parAgent(@PathVariable UUID agentId) { return service.listerParAgent(agentId); }
-    @GetMapping("/localisation/{locId}") public List<BienDTO> parLoc(@PathVariable("locId") UUID localisationId) { return service.listerParLocalisation(localisationId); }
-    @DeleteMapping("/{id}") public void del(@PathVariable UUID id) { service.supprimer(id); }
+    @GetMapping public Page<BienDTO> list(Pageable p) { return service.find(p); }
+    @GetMapping("/agent/{agentId}") public List<BienDTO> parAgent(@PathVariable UUID agentId) { return service.findParAgent(agentId); }
+    @GetMapping("/localisation/{locId}") public List<BienDTO> parLoc(@PathVariable("locId") UUID localisationId) { return service.findParLocalisation(localisationId); }
+    @DeleteMapping("/{id}") public void del(@PathVariable UUID id) { service.delete(id); }
 }
 

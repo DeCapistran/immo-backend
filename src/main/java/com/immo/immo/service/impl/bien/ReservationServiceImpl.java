@@ -29,7 +29,7 @@ public class ReservationServiceImpl implements IReservationService {
     private final ReservationMapper mapper;
 
     @Override
-    public ReservationDTO creer(ReservationDTO dto) {
+    public ReservationDTO create(ReservationDTO dto) {
         Reservation e = mapper.toEntity(dto);
         Annonce a = annonceRepo.findById(dto.getAnnonceId()).orElseThrow(NoSuchElementException::new);
         Utilisateur v = userRepo.findById(dto.getVoyageurId()).orElseThrow(NoSuchElementException::new);

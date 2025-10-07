@@ -12,9 +12,9 @@ import java.util.UUID;
 public class RechercheSauvegardeeController {
     private final IRechercheSauvegardeeService service;
 
-    @PostMapping public RechercheSauvegardeeDTO creer(@RequestBody RechercheSauvegardeeDTO dto) { return service.creer(dto); }
-    @PutMapping("/{id}") public RechercheSauvegardeeDTO maj(@PathVariable UUID id, @RequestBody RechercheSauvegardeeDTO dto) { return service.mettreAJour(id, dto); }
-    @DeleteMapping("/{id}") public void del(@PathVariable UUID id) { service.supprimer(id); }
+    @PostMapping public RechercheSauvegardeeDTO create(@RequestBody RechercheSauvegardeeDTO dto) { return service.create(dto); }
+    @PutMapping("/{id}") public RechercheSauvegardeeDTO maj(@PathVariable UUID id, @RequestBody RechercheSauvegardeeDTO dto) { return service.update(id, dto); }
+    @DeleteMapping("/{id}") public void del(@PathVariable UUID id) { service.delete(id); }
     @GetMapping("/utilisateur/{utilisateurId}") public List<RechercheSauvegardeeDTO> list(@PathVariable UUID utilisateurId) { return service.pourUtilisateur(utilisateurId); }
     @PostMapping("/{id}/notification") public void notif(@PathVariable UUID id, @RequestParam boolean active) { service.activerNotification(id, active); }
 }

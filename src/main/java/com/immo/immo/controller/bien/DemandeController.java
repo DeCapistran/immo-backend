@@ -12,7 +12,7 @@ import java.util.UUID;
 public class DemandeController {
     private final IDemandeService service;
 
-    @PostMapping public DemandeDTO creer(@RequestBody DemandeDTO dto) { return service.creer(dto); }
+    @PostMapping public DemandeDTO create(@RequestBody DemandeDTO dto) { return service.create(dto); }
     @PostMapping("/{id}/statut") public DemandeDTO statut(@PathVariable UUID id, @RequestParam String statut) { return service.changerStatut(id, statut); }
     @GetMapping("/annonce/{annonceId}") public List<DemandeDTO> pourAnnonce(@PathVariable UUID annonceId) { return service.pourAnnonce(annonceId); }
     @GetMapping("/expediteur/{utilisateurId}") public List<DemandeDTO> pourUser(@PathVariable UUID utilisateurId) { return service.pourExpediteur(utilisateurId); }

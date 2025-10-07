@@ -33,7 +33,7 @@ public class ImageBienServiceImpl implements IImageBienService {
     }
 
     @Override
-    public void supprimer(UUID imageId) {
+    public void delete(UUID imageId) {
         repo.deleteById(imageId);
     }
 

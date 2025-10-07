@@ -29,7 +29,7 @@ public class SignalementServiceImpl implements ISignalementService {
     private final SignalementMapper mapper;
 
     @Override
-    public SignalementDTO creer(SignalementDTO dto) {
+    public SignalementDTO create(SignalementDTO dto) {
         Signalement e = mapper.toEntity(dto);
         Annonce a = annonceRepo.findById(dto.getAnnonceId()).orElseThrow(NoSuchElementException::new);
         e.setAnnonce(a);

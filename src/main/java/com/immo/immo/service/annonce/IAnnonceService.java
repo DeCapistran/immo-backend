@@ -7,10 +7,10 @@ import org.springframework.data.domain.Pageable;
 import java.util.UUID;
 
 public interface IAnnonceService {
-    AnnonceDTO creer(AnnonceDTO dto);
-    AnnonceDTO mettreAJour(UUID id, AnnonceDTO dto);
+    AnnonceDTO create(AnnonceDTO dto);
+    AnnonceDTO update(UUID id, AnnonceDTO dto);
     AnnonceDTO get(UUID id);
-    void supprimer(UUID id);
+    void delete(UUID id);
 
     AnnonceDTO publier(UUID id);
     AnnonceDTO archiver(UUID id);

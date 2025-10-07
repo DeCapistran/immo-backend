@@ -29,7 +29,7 @@ public class DemandeServiceImpl implements IDemandeService {
     private final DemandeMapper mapper;
 
     @Override
-    public DemandeDTO creer(DemandeDTO dto) {
+    public DemandeDTO create(DemandeDTO dto) {
         Demande e = mapper.toEntity(dto);
         Annonce a = annonceRepo.findById(dto.getAnnonceId()).orElseThrow(NoSuchElementException::new);
         e.setAnnonce(a);

@@ -22,6 +22,6 @@ public class CalendrierTarifController {
         return service.plage(annonceId, du, au);
     }
 
-    @DeleteMapping("/{id}") public void del(@PathVariable UUID id) { service.supprimer(id); }
+    @DeleteMapping("/{id}") public void del(@PathVariable UUID id) { service.delete(id); }
 }
 

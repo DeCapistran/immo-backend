@@ -8,11 +8,11 @@ import java.util.UUID;
 
 public interface IVerificationService {
 
-    VerificationDTO creer(VerificationDTO dto);
+    VerificationDTO create(VerificationDTO dto);
     VerificationDTO get(UUID id);
-    void supprimer(UUID id);
+    void delete(UUID id);
     List<VerificationDTO> pourUtilisateur(UUID utilisateurId);
     List<VerificationDTO> parStatut(String statut);
     VerificationDTO changerStatut(UUID id, String nouveauStatut);
-    VerificationDTO mettreAJourMeta(UUID id, Map<String, Object> meta);
+    VerificationDTO updateMeta(UUID id, Map<String, Object> meta);
 }

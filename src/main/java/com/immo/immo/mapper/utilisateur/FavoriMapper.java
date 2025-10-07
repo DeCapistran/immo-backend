@@ -1,4 +1,3 @@
-// com/immo/immo/mapper/utilisateur/FavoriMapper.java
 package com.immo.immo.mapper.utilisateur;
 
 import com.immo.immo.dto.utilisateur.FavoriDTO;

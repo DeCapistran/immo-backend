@@ -16,14 +16,14 @@ public class AgenceController {
     private final IAgenceService service;
 
     @PostMapping
-    public ResponseEntity<AgenceDTO> creer(@RequestBody AgenceDTO dto) {
-        var c = service.creer(dto);
+    public ResponseEntity<AgenceDTO> create(@RequestBody AgenceDTO dto) {
+        var c = service.create(dto);
         return ResponseEntity.created(URI.create("/api/agences/" + c.getId())).body(c);
     }
 
-    @PutMapping("/{id}") public AgenceDTO maj(@PathVariable UUID id, @RequestBody AgenceDTO dto) { return service.mettreAJour(id, dto); }
+    @PutMapping("/{id}") public AgenceDTO maj(@PathVariable UUID id, @RequestBody AgenceDTO dto) { return service.update(id, dto); }
     @GetMapping("/{id}") public AgenceDTO get(@PathVariable UUID id) { return service.get(id); }
-    @GetMapping public Page<AgenceDTO> list(Pageable p) { return service.lister(p); }
-    @DeleteMapping("/{id}") public ResponseEntity<Void> del(@PathVariable UUID id) { service.supprimer(id); return ResponseEntity.noContent().build(); }
+    @GetMapping public Page<AgenceDTO> list(Pageable p) { return service.find(p); }
+    @DeleteMapping("/{id}") public ResponseEntity<Void> del(@PathVariable UUID id) { service.delete(id); return ResponseEntity.noContent().build(); }
 }
 

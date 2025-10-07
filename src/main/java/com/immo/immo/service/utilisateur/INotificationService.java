@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.UUID;
 
 public interface INotificationService {
-    NotificationDTO creer(NotificationDTO dto);
+    NotificationDTO create(NotificationDTO dto);
     List<NotificationDTO> listePourUtilisateur(UUID utilisateurId);
     long compterNonLues(UUID utilisateurId);
     void marquerToutLu(UUID utilisateurId);

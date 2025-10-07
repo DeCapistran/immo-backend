@@ -13,10 +13,10 @@ import java.util.UUID;
 public class AnnonceController {
     private final IAnnonceService service;
 
-    @PostMapping public AnnonceDTO creer(@RequestBody AnnonceDTO dto) { return service.creer(dto); }
-    @PutMapping("/{id}") public AnnonceDTO maj(@PathVariable UUID id, @RequestBody AnnonceDTO dto) { return service.mettreAJour(id, dto); }
+    @PostMapping public AnnonceDTO create(@RequestBody AnnonceDTO dto) { return service.create(dto); }
+    @PutMapping("/{id}") public AnnonceDTO maj(@PathVariable UUID id, @RequestBody AnnonceDTO dto) { return service.update(id, dto); }
     @GetMapping("/{id}") public AnnonceDTO get(@PathVariable UUID id) { return service.get(id); }
-    @DeleteMapping("/{id}") public void del(@PathVariable UUID id) { service.supprimer(id); }
+    @DeleteMapping("/{id}") public void del(@PathVariable UUID id) { service.delete(id); }
 
     @PostMapping("/{id}/publier") public AnnonceDTO publier(@PathVariable UUID id) { return service.publier(id); }
     @PostMapping("/{id}/archiver") public AnnonceDTO archiver(@PathVariable UUID id) { return service.archiver(id); }

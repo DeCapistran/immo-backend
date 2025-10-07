@@ -12,7 +12,7 @@ import java.util.UUID;
 public class AvisController {
     private final IAvisService service;
 
-    @PostMapping public AvisDTO creer(@RequestBody AvisDTO dto) { return service.creer(dto); }
+    @PostMapping public AvisDTO create(@RequestBody AvisDTO dto) { return service.create(dto); }
     @GetMapping("/agent/{agentId}") public List<AvisDTO> agent(@PathVariable UUID agentId) { return service.pourAgent(agentId); }
     @GetMapping("/agence/{agenceId}") public List<AvisDTO> agence(@PathVariable UUID agenceId) { return service.pourAgence(agenceId); }
     @GetMapping("/agent/{agentId}/moyenne") public Double moyenneAgent(@PathVariable UUID agentId) { return service.moyennePourAgent(agentId); }

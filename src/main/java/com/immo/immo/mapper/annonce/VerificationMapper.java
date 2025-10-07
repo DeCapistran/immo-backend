@@ -1,4 +1,3 @@
-// com/immo/immo/mapper/annonce/VerificationMapper.java
 package com.immo.immo.mapper.annonce;
 
 import com.immo.immo.dto.annonce.VerificationDTO;

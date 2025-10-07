@@ -1,4 +1,3 @@
-// com/immo/immo/mapper/bien/ImageBienMapper.java
 package com.immo.immo.mapper.bien;
 
 import com.immo.immo.dto.bien.ImageBienDTO;

@@ -12,7 +12,7 @@ public class ConversationController {
     private final IConversationService service;
 
     @PostMapping("/annonce/{annonceId}")
-    public ConversationDTO creerPourAnnonce(@PathVariable UUID annonceId) { return service.creerPourAnnonce(annonceId); }
+    public ConversationDTO createPourAnnonce(@PathVariable UUID annonceId) { return service.createPourAnnonce(annonceId); }
 
     @GetMapping("/{id}") public ConversationDTO get(@PathVariable UUID id) { return service.get(id); }
 

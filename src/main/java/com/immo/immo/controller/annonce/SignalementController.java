@@ -12,7 +12,7 @@ import java.util.UUID;
 public class SignalementController {
     private final ISignalementService service;
 
-    @PostMapping public SignalementDTO creer(@RequestBody SignalementDTO dto) { return service.creer(dto); }
+    @PostMapping public SignalementDTO create(@RequestBody SignalementDTO dto) { return service.create(dto); }
     @GetMapping("/annonce/{annonceId}") public List<SignalementDTO> annonce(@PathVariable UUID annonceId) { return service.pourAnnonce(annonceId); }
     @GetMapping("/auteur/{utilisateurId}") public List<SignalementDTO> auteur(@PathVariable UUID utilisateurId) { return service.pourAuteur(utilisateurId); }
 }

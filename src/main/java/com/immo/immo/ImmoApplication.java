@@ -12,9 +12,6 @@ public class ImmoApplication {
 	public static void main(String[] args) {
 
         SpringApplication.run(ImmoApplication.class, args);
-        BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
-        System.out.println(encoder.encode("secret123"));
-        System.out.println(encoder.matches("secret123", "$2a$10$1H3GSk8Yk2BV6sgnBAJFaOC3/dYv9N9SUQ.ctbDfXG68LlVtYcMOi"));
 	}
 
 }

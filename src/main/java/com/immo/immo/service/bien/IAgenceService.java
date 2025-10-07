@@ -6,9 +6,9 @@ import org.springframework.data.domain.Pageable;
 import java.util.UUID;
 
 public interface IAgenceService {
-    AgenceDTO creer(AgenceDTO dto);
-    AgenceDTO mettreAJour(UUID id, AgenceDTO dto);
+    AgenceDTO create(AgenceDTO dto);
+    AgenceDTO update(UUID id, AgenceDTO dto);
     AgenceDTO get(UUID id);
-    Page<AgenceDTO> lister(Pageable pageable);
-    void supprimer(UUID id);
+    Page<AgenceDTO> find(Pageable pageable);
+    void delete(UUID id);
 }

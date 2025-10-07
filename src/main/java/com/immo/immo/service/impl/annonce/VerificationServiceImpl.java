@@ -28,7 +28,7 @@ public class VerificationServiceImpl implements IVerificationService {
     private final VerificationMapper mapper;
 
     @Override
-    public VerificationDTO creer(VerificationDTO dto) {
+    public VerificationDTO create(VerificationDTO dto) {
         Verification e = mapper.toEntity(dto);
         Utilisateur u = userRepo.findById(dto.getUtilisateurId()).orElseThrow(NoSuchElementException::new);
         e.setUtilisateur(u);
@@ -44,7 +44,7 @@ public class VerificationServiceImpl implements IVerificationService {
     }
 
     @Override
-    public void supprimer(UUID id) {
+    public void delete(UUID id) {
         repo.deleteById(id);
     }
 
@@ -70,7 +70,7 @@ public class VerificationServiceImpl implements IVerificationService {
     }
 
     @Override
-    public VerificationDTO mettreAJourMeta(UUID id, Map<String, Object> meta) {
+    public VerificationDTO updateMeta(UUID id, Map<String, Object> meta) {
         Verification v = repo.findById(id).orElseThrow(NoSuchElementException::new);
         v.setMeta(meta);
         return mapper.toDto(v);

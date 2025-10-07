@@ -22,13 +22,13 @@ public class LocalisationServiceImpl implements ILocalisationService {
     private final LocalisationMapper mapper;
 
     @Override
-    public LocalisationDTO creer(LocalisationDTO dto) {
+    public LocalisationDTO create(LocalisationDTO dto) {
         Localisation e = mapper.toEntity(dto);
         return mapper.toDto(repo.save(e));
     }
 
     @Override
-    public LocalisationDTO mettreAJour(UUID id, LocalisationDTO dto) {
+    public LocalisationDTO update(UUID id, LocalisationDTO dto) {
         Localisation e = repo.findById(id).orElseThrow(NoSuchElementException::new);
         Localisation updated = mapper.toEntity(dto);
         updated.setId(e.getId());
@@ -48,7 +48,7 @@ public class LocalisationServiceImpl implements ILocalisationService {
     }
 
     @Override
-    public void supprimer(UUID id) {
+    public void delete(UUID id) {
         repo.deleteById(id);
     }
 }
